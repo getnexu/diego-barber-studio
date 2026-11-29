@@ -424,6 +424,8 @@ footer .credit:hover,footer .credit:focus-visible{text-decoration-color:currentC
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>window.GN_MEDICION = { metaPixel: '', google: '', privacidad: '/privacidad', color: '#8A6A22' };</script>
+<script defer src="/js/consentimiento.js"></script>
 <style>[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px)}</style>
 </head>
 <body>
@@ -692,7 +694,7 @@ footer .credit:hover,footer .credit:focus-visible{text-decoration-color:currentC
 <footer>
   <div class="wrap">
     <span class="brand"><img class="nav-mono js-mono" alt="" width="29" height="44"><b class="metal">Diego Barber Studio</b></span>
-    <span>© 2026 · Precios referenciales en CLP</span>
+    <span>© 2026 · Precios referenciales en CLP · <a href="/privacidad" style="color:inherit">Privacidad y cookies</a></span>
     <span>Página web creada por <a class="credit" href="https://getnexus.cl/?utm_source=diegobarberstudio&amp;utm_medium=referral&amp;utm_campaign=credito_footer" target="_blank" rel="noopener" title="GetNexus · Diseño de páginas web y landing pages en Chile">GetNexus</a></span>
     <a class="panel-link" href="/admin" rel="nofollow"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Acceso</a>
   </div>
@@ -909,6 +911,7 @@ document.querySelectorAll(".js-map").forEach(a => a.href = CONFIG.mapa);
 document.querySelectorAll(".js-waze").forEach(a => a.href = CONFIG.waze);
 if (CONFIG.pago){ $("#payBtn").href = CONFIG.pago; $("#payBtn").hidden = false; }
 document.querySelectorAll(".js-wa").forEach(a => a.href = waURL(`Hola ${CONFIG.negocio}, quiero agendar una hora.`));
+document.addEventListener("click", e => { if (e.target.closest(".js-book") && window.gnAnuncio) window.gnAnuncio("Schedule"); }, true);
 $("#phoneTxt").textContent = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d)(\d{4})(\d{4})$/, "$1 $2 $3 $4");
 
 /* Marquesina */
